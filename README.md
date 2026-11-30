@@ -16,9 +16,8 @@ python -m http.server 5173
 Then open http://localhost:5173, http://localhost:5173/menu.html and http://localhost:5173/admin.html
 
 ## Before going live
-1. **WhatsApp number** — `assets/js/data-store.js` ships with a placeholder (`919876543210`).
-   Set the real number (country code, digits only) in Admin › Settings, *and* in `defaults.settings.whatsapp`
-   so every visitor's browser gets it (see "data storage" below).
+1. **WhatsApp number** — set to `+91 98942 95877` in `defaults.settings` (`assets/js/data-store.js`).
+   To change it, edit it there (so every visitor gets it) and in Admin › Settings.
 2. **Reviews** — the five reviews in `data-store.js` are *samples for the demo*. Replace them with
    real Google reviews (Admin › Reviews, and in `defaults.reviews`). Don't publish invented reviews.
 3. **Photos** — dish photos in `assets/img/menu/` are freely licensed stock from Wikimedia Commons

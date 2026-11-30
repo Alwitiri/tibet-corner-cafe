@@ -64,8 +64,8 @@
     settings: {
       address: "Tibet Corner,\nOoty, Tamil Nadu – 643001",
       hours: "8:00 AM – 10:00 PM",
-      phone: "",
-      whatsapp: "919876543210", // placeholder — set the restaurant's real WhatsApp number in Admin › Settings
+      phone: "+91 98942 95877",
+      whatsapp: "919894295877", // WhatsApp orders go here (country code + number, digits only)
       reviewUrl: "https://www.google.com/maps/search/?api=1&query=Tibet+Corner+Ooty",
       live: true
     },
@@ -78,6 +78,9 @@
       if (!raw) return structuredClone(defaults);
       const d = Object.assign(structuredClone(defaults), JSON.parse(raw));
       d.settings = Object.assign(structuredClone(defaults.settings), d.settings);
+      // upgrade browsers that saved the old demo placeholders
+      if (!d.settings.whatsapp || d.settings.whatsapp === "919876543210") d.settings.whatsapp = defaults.settings.whatsapp;
+      if (!d.settings.phone) d.settings.phone = defaults.settings.phone;
       return d;
     } catch (e) {
       return structuredClone(defaults);

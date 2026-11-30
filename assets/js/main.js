@@ -225,6 +225,8 @@
     const [addr, hours] = $$(".vi span");
     if (data.settings.address) addr.innerHTML = esc(data.settings.address).replace(/\n/g, "<br>");
     if (data.settings.hours) hours.innerHTML = "Open Daily<br>" + esc(data.settings.hours);
+    const call = $("#callLink");
+    if (call && data.settings.phone) { call.textContent = data.settings.phone; call.href = "tel:" + data.settings.phone.replace(/[^\d+]/g, ""); }
   }
 
   /* ---------- WhatsApp floating button ---------- */

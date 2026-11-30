@@ -467,7 +467,7 @@
         <label class="f full">Address<textarea name="address" rows="2">${esc(s.address)}</textarea></label>
         <label class="f">Opening hours<input name="hours" value="${esc(s.hours)}"></label>
         <label class="f">Phone<input name="phone" type="tel" value="${esc(s.phone)}"></label>
-        <label class="f">WhatsApp number (with country code)<input name="whatsapp" type="tel" inputmode="tel" placeholder="919876543210" value="${esc(s.whatsapp)}"></label>
+        <label class="f">WhatsApp number (with country code)<input name="whatsapp" type="tel" inputmode="tel" placeholder="919894295877" value="${esc(s.whatsapp)}"></label>
         <label class="f">Google review link<input name="reviewUrl" type="url" value="${esc(s.reviewUrl)}"></label>
       </div>
       <p class="note">WhatsApp orders from the website and QR menu are sent to this number.</p>
