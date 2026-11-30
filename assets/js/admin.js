@@ -152,7 +152,7 @@
   }
 
   /* ---------- Activity thumbnails ---------- */
-  const actIcon = { booking: "cal", enquiry: "mail", menu: "fork", gallery: "image", offer: "gift", settings: "gear" };
+  const actIcon = { booking: "cal", enquiry: "mail", menu: "fork", gallery: "image", offer: "gift", settings: "gear", order: "bag", review: "star" };
   function activityThumb(a) {
     if (a.image) return `<img class="th" src="${esc(a.image)}" alt="">`;
     return `<span class="th">${icon(actIcon[a.type] || "history")}</span>`;
@@ -253,11 +253,14 @@
   const menuFields = (m = {}) => `
     <div class="form-grid">
       <label class="f full">Dish name<input name="name" required value="${esc(m.name)}"></label>
-      <label class="f">Category<input name="category" list="cats" value="${esc(m.category || "")}"><datalist id="cats">${[...new Set(data.menu.map((x) => x.category))].map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label>
+      <label class="f">Category<input name="category" list="cats" value="${esc(m.category || "")}"><datalist id="cats">${[...new Set([...(data.categories || []), ...data.menu.map((x) => x.category)])].map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label>
       <label class="f">Price (₹)<input name="price" type="number" min="0" inputmode="numeric" value="${esc(m.price ?? "")}"></label>
+      <label class="f full">Description<textarea name="desc" rows="2" placeholder="Shown under the dish name on the menu">${esc(m.desc || "")}</textarea></label>
       <label class="f full">Photo<input name="image" type="file" accept="image/*"></label>
       <label class="check"><input type="checkbox" name="veg" ${m.veg ? "checked" : ""}> Vegetarian</label>
-      <label class="check"><input type="checkbox" name="signature" ${m.signature ? "checked" : ""}> Show in “Our Signature Dishes”</label>
+      <label class="check"><input type="checkbox" name="available" ${m.available !== false ? "checked" : ""}> Available today</label>
+      <label class="check"><input type="checkbox" name="popular" ${m.popular ? "checked" : ""}> “Popular” badge</label>
+      <label class="check"><input type="checkbox" name="signature" ${m.signature ? "checked" : ""}> Show in “Our Most Loved Dishes” (max 4)</label>
     </div>`;
 
   const actions = {
@@ -266,10 +269,11 @@
       openForm(edit ? "Edit Menu Item" : "Add Menu Item", menuFields(m), (fd) => {
         const item = Object.assign(m, {
           name: fd.name.trim(), category: fd.category.trim() || "Other", price: Number(fd.price) || 0,
-          veg: !!fd.veg, signature: !!fd.signature, alt: fd.name.trim()
+          veg: !!fd.veg, signature: !!fd.signature, popular: !!fd.popular, available: !!fd.available,
+          desc: (fd.desc || "").trim(), alt: fd.name.trim()
         });
         if (fd.imageData) item.image = fd.imageData;
-        if (!item.image) item.image = "assets/img/dish-momos.webp";
+        if (!item.image) item.image = "assets/img/menu/momos.webp";
         if (!edit) { item.id = store.uid("m"); item.createdAt = new Date().toISOString(); data.menu.push(item); }
         store.log(data, "menu", edit ? "Menu Item Updated" : "New Menu Item Added", item.name);
         data.activity[0].image = item.image.startsWith("data:") ? "" : item.image;
@@ -304,7 +308,7 @@
   views.menu = () => {
     view.innerHTML = `<div class="card">
       <div class="toolbar"><input type="search" id="q" placeholder="Search dishes…" aria-label="Search dishes"><button class="btn" id="add">+ Add Menu Item</button></div>
-      <div class="table-wrap"><table class="resp"><thead><tr><th></th><th>Dish</th><th>Category</th><th>Price</th><th>Signature</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>`;
+      <div class="table-wrap"><table class="resp"><thead><tr><th></th><th>Dish</th><th>Category</th><th>Price</th><th>Available</th><th>Signature</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>`;
     const draw = (q = "") => {
       const list = data.menu.filter((m) => (m.name + m.category).toLowerCase().includes(q.toLowerCase()));
       $("#rows").innerHTML = list.map((m) => `<tr>
@@ -312,11 +316,19 @@
         <td data-l="Dish"><b>${esc(m.name)}</b>${m.veg ? ' <span class="badge yes">Veg</span>' : ""}</td>
         <td data-l="Category">${esc(m.category)}</td>
         <td data-l="Price">₹${esc(m.price)}</td>
+        <td data-l="Available"><label class="check" style="margin:0"><input type="checkbox" data-avail="${m.id}" ${m.available !== false ? "checked" : ""} aria-label="${esc(m.name)} available"> ${m.available !== false ? "Yes" : "Sold out"}</label></td>
         <td data-l="Signature">${m.signature ? '<span class="badge yes">Yes</span>' : '<span class="badge">No</span>'}</td>
         <td class="no-l"><div class="acts"><button class="btn sm ghost" data-edit="${m.id}">Edit</button><button class="btn sm danger" data-del="${m.id}" aria-label="Delete ${esc(m.name)}">${icon("trash")}</button></div></td></tr>`).join("")
-        || `<tr><td colspan="6" class="empty no-l">No dishes found.</td></tr>`;
+        || `<tr><td colspan="7" class="empty no-l">No dishes found.</td></tr>`;
     };
     draw();
+    $("#rows").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-avail]");
+      if (!cb) return;
+      const m = data.menu.find((x) => x.id === cb.dataset.avail);
+      m.available = cb.checked; persist(); draw($("#q").value);
+      toast(cb.checked ? `${m.name} is back on the menu` : `${m.name} marked sold out`);
+    });
     $("#q").addEventListener("input", (e) => draw(e.target.value));
     $("#add").addEventListener("click", () => actions.addMenu());
     $("#rows").addEventListener("click", (e) => {
@@ -331,12 +343,73 @@
 
   /* ---------- Gallery ---------- */
   views.gallery = () => {
-    view.innerHTML = `<div class="card"><div class="toolbar"><p class="note">These photos appear when visitors tap “Experience the Vibe”.</p><button class="btn" id="add">+ Upload Photo</button></div>
+    view.innerHTML = `<div class="card"><div class="toolbar"><p class="note">These photos appear in the website’s Gallery section.</p><button class="btn" id="add">+ Upload Photo</button></div>
       <div class="gal-grid">${data.gallery.map((g) => `<figure class="gal"><img src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy"><figcaption><span>${esc(g.title)}</span><button data-del="${g.id}" aria-label="Delete ${esc(g.title)}">${icon("trash")}</button></figcaption></figure>`).join("") || '<p class="empty">No photos yet.</p>'}</div></div>`;
     $("#add").addEventListener("click", actions.addPhoto);
     $$("[data-del]").forEach((b) => b.addEventListener("click", () => {
       if (!confirm("Delete this photo?")) return;
       data.gallery = data.gallery.filter((g) => g.id !== b.dataset.del); persist(); route(); toast("Photo deleted");
+    }));
+  };
+
+  /* ---------- WhatsApp orders (copies saved in this browser) ---------- */
+  views.orders = () => {
+    const list = data.orders || [];
+    view.innerHTML = `<div class="card"><div class="toolbar"><p class="note">Orders customers sent from the website / QR menu. The order itself arrives in your WhatsApp.</p></div>
+      <div class="table-wrap"><table class="resp"><thead><tr><th>Customer</th><th>Type</th><th>Items</th><th>Total</th><th>Received</th></tr></thead><tbody>
+      ${list.map((o) => `<tr><td data-l="Customer"><b>${esc(o.name)}</b></td><td data-l="Type">${esc(o.type)}${o.table ? " · Table " + esc(o.table) : ""}</td>
+        <td data-l="Items">${o.items.map((i) => `${i.q} × ${esc(i.name)}`).join("<br>")}</td><td data-l="Total">₹${esc(o.total)}</td><td data-l="Received">${ago(o.createdAt)}</td></tr>`).join("")
+        || '<tr><td colspan="5" class="empty no-l">No orders yet.</td></tr>'}</tbody></table></div></div>`;
+  };
+
+  /* ---------- Table QR codes ---------- */
+  views.qr = () => {
+    const base = new URL("menu.html", location.href).href;
+    const n = Math.min(60, Math.max(1, Number(sessionStorage.getItem("tc.tables")) || 10));
+    view.innerHTML = `<div class="card"><div class="toolbar">
+        <p class="note">Print these and place one on each table. Scanning opens the menu with the table number filled in for WhatsApp orders.</p>
+        <label class="f" style="flex-direction:row;align-items:center;gap:8px;margin:0">Tables <input id="tables" type="number" min="1" max="60" value="${n}" style="width:80px"></label>
+        <button class="btn" id="print">Print QR codes</button></div>
+      <div class="qr-sheet" id="sheet">
+        <div class="qr-tile"><div class="qr-c" data-url="${esc(base)}"></div><b>Menu</b><small>General / takeaway</small></div>
+        ${Array.from({ length: n }, (_, i) => `<div class="qr-tile"><div class="qr-c" data-url="${esc(base)}?table=${i + 1}"></div><b>Table ${i + 1}</b><small>Scan · Order on WhatsApp</small></div>`).join("")}
+      </div></div>`;
+    $$(".qr-c").forEach((el) => {
+      if (window.QRCode) new QRCode(el, { text: el.dataset.url, width: 150, height: 150, colorDark: "#481114", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      else el.innerHTML = `<a href="${esc(el.dataset.url)}">${esc(el.dataset.url)}</a>`;
+    });
+    $("#tables").addEventListener("change", (e) => { try { sessionStorage.setItem("tc.tables", e.target.value); } catch (er) {} route(); });
+    $("#print").addEventListener("click", () => window.print());
+  };
+
+  /* ---------- Reviews ---------- */
+  views.reviews = () => {
+    const list = data.reviews || [];
+    view.innerHTML = `<div class="card"><div class="toolbar"><p class="note">Shown in “What Our Guests Say”. Copy your best Google reviews here.</p><button class="btn" id="add">+ Add Review</button></div>
+      <div class="table-wrap"><table class="resp"><thead><tr><th>Guest</th><th>Rating</th><th>Review</th><th>Source</th><th></th></tr></thead><tbody>
+      ${list.map((r) => `<tr><td data-l="Guest"><b>${esc(r.name)}</b></td><td data-l="Rating">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</td><td data-l="Review">${esc(r.text)}</td><td data-l="Source">${esc(r.source || "—")}</td>
+        <td class="no-l"><div class="acts"><button class="btn sm ghost" data-edit="${r.id}">Edit</button><button class="btn sm danger" data-del="${r.id}" aria-label="Delete review by ${esc(r.name)}">${icon("trash")}</button></div></td></tr>`).join("")
+        || '<tr><td colspan="5" class="empty no-l">No reviews yet.</td></tr>'}</tbody></table></div></div>`;
+    const edit = (r0) => {
+      const r = r0 || {};
+      openForm(r0 ? "Edit Review" : "Add Review", `<div class="form-grid">
+        <label class="f">Guest name<input name="name" required value="${esc(r.name)}"></label>
+        <label class="f">Rating<select name="rating">${[5, 4, 3, 2, 1].map((k) => `<option value="${k}" ${Number(r.rating || 5) === k ? "selected" : ""}>${"★".repeat(k)}</option>`).join("")}</select></label>
+        <label class="f full">Review<textarea name="text" rows="3" required>${esc(r.text)}</textarea></label>
+        <label class="f">Source<input name="source" value="${esc(r.source || "Google")}"></label>
+        <label class="f">Date<input name="date" type="date" value="${esc(r.date || new Date().toISOString().slice(0, 10))}"></label></div>`, (fd) => {
+        Object.assign(r, { name: fd.name.trim(), rating: Number(fd.rating) || 5, text: fd.text.trim(), source: fd.source.trim(), date: fd.date });
+        data.reviews = data.reviews || [];
+        if (!r0) { r.id = store.uid("r"); data.reviews.unshift(r); }
+        store.log(data, "review", r0 ? "Review Updated" : "Review Added", `${r.name} • ${r.rating}★`);
+        toast("Review saved");
+      });
+    };
+    $("#add").addEventListener("click", () => edit());
+    $$("[data-edit]").forEach((b) => b.addEventListener("click", () => edit(data.reviews.find((r) => r.id === b.dataset.edit))));
+    $$("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      if (!confirm("Delete this review?")) return;
+      data.reviews = data.reviews.filter((r) => r.id !== b.dataset.del); persist(); route();
     }));
   };
 
@@ -394,11 +467,16 @@
         <label class="f full">Address<textarea name="address" rows="2">${esc(s.address)}</textarea></label>
         <label class="f">Opening hours<input name="hours" value="${esc(s.hours)}"></label>
         <label class="f">Phone<input name="phone" type="tel" value="${esc(s.phone)}"></label>
+        <label class="f">WhatsApp number (with country code)<input name="whatsapp" type="tel" inputmode="tel" placeholder="919876543210" value="${esc(s.whatsapp)}"></label>
+        <label class="f">Google review link<input name="reviewUrl" type="url" value="${esc(s.reviewUrl)}"></label>
       </div>
+      <p class="note">WhatsApp orders from the website and QR menu are sent to this number.</p>
       <div class="modal-actions"><button class="btn">Save changes</button></div></form>`;
     $("#setForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      Object.assign(data.settings, Object.fromEntries(new FormData(e.target)));
+      const f = Object.fromEntries(new FormData(e.target));
+      f.whatsapp = String(f.whatsapp || "").replace(/\D/g, "");
+      Object.assign(data.settings, f);
       store.log(data, "settings", "Content Updated", "Visit Us details"); persist(); toast("Saved — the website is updated");
     });
   };
@@ -425,7 +503,7 @@
   };
 
   /* ---------- Router ---------- */
-  const titles = { dashboard: "Dashboard", menu: "Menu Management", gallery: "Gallery", offers: "Events & Offers", bookings: "Bookings", enquiries: "Contact Enquiries", settings: "Settings", website: "Website Settings", activity: "Recent Activity" };
+  const titles = { dashboard: "Dashboard", menu: "Menu Management", orders: "WhatsApp Orders", qr: "Table QR Codes", reviews: "Reviews", gallery: "Gallery", offers: "Events & Offers", bookings: "Bookings", enquiries: "Contact Enquiries", settings: "Settings", website: "Website Settings", activity: "Recent Activity" };
   function route() {
     data = store.load();
     const key = (location.hash.slice(1) || "dashboard");

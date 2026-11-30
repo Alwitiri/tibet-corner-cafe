@@ -24,7 +24,10 @@
     <nav class="side-nav" aria-label="Admin">
       <a href="#dashboard" data-view="dashboard"><svg><use href="#i-home"/></svg>Dashboard</a>
       <a href="#menu" data-view="menu"><svg><use href="#i-fork"/></svg>Menu Management</a>
+      <a href="#orders" data-view="orders"><svg><use href="#i-bag"/></svg>WhatsApp Orders</a>
+      <a href="#qr" data-view="qr"><svg><use href="#i-qr"/></svg>Table QR Codes</a>
       <a href="#gallery" data-view="gallery"><svg><use href="#i-image"/></svg>Gallery</a>
+      <a href="#reviews" data-view="reviews"><svg><use href="#i-star"/></svg>Reviews</a>
       <a href="#offers" data-view="offers"><svg><use href="#i-gift"/></svg>Events &amp; Offers</a>
       <a href="#bookings" data-view="bookings"><svg><use href="#i-cal"/></svg>Bookings</a>
       <a href="#enquiries" data-view="enquiries"><svg><use href="#i-mail"/></svg>Contact Enquiries</a>
@@ -73,6 +76,9 @@
 <!-- ============ ICONS ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/></g><path fill="currentColor" d="M14 14h3v3h-3zM17.5 17.5h3v3h-3zM14 18.5h2v2h-2zM18.5 14h2v2h-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></symbol>
     <symbol id="i-fork" viewBox="0 0 24 24"><path d="M6 2v8a3 3 0 0 0 2 2.8V22h2v-9.2A3 3 0 0 0 12 10V2h-1.5v7h-1V2H8v7H7V2zm11 0c-2 0-3.5 2.5-3.5 6v5H16v9h2V2z" fill="currentColor"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 13h14l-4.5-6-3.5 4.5-2.5-3zM8 10.5A1.5 1.5 0 1 0 8 7.5a1.5 1.5 0 0 0 0 3z" fill="currentColor"/></symbol>
@@ -95,6 +101,7 @@
   </defs>
 </svg>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="assets/js/data-store.js"></script>
 <script src="assets/js/admin.js"></script>
 </body>

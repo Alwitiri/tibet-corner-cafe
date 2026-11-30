@@ -1,0 +1,146 @@
+[
+ {
+  "dish": "Chicken Steamed Momos",
+  "file": "assets/img/menu/momos.webp",
+  "source": "Steamed Momos - KOLKATA.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steamed_Momos_-_KOLKATA.jpg",
+  "author": "TAPAS KUMAR HALDER",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Veg Steamed Momos",
+  "file": "assets/img/menu/veg-momos.webp",
+  "source": "Veg Momo 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Veg_Momo_1.jpg",
+  "author": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Spinach Momos",
+  "file": "assets/img/menu/spinach-momos.webp",
+  "source": "Nepali Veg Momo - Worthing Indian Cafe & Bar 2026-04-27.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nepali_Veg_Momo_-_Worthing_Indian_Cafe_%26_Bar_2026-04-27.jpg",
+  "author": "Andy Li",
+  "license": "CC0"
+ },
+ {
+  "dish": "Fried Momos",
+  "file": "assets/img/menu/fried-momos.webp",
+  "source": "Fried momos.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_momos.jpg",
+  "author": "Dhanwanthkurup",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Kothey Momos",
+  "file": "assets/img/menu/kothey-momos.webp",
+  "source": "Kothey momo.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Kothey_momo.JPG",
+  "author": "Kushal Goyal",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "dish": "Jhol Momos",
+  "file": "assets/img/menu/jhol-momos.webp",
+  "source": "Jhol Momo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jhol_Momo.jpg",
+  "author": "Shristi Kapali",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Chilli Momos",
+  "file": "assets/img/menu/chilli-momos.webp",
+  "source": "Chicken Chilli Momos.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Chilli_Momos.JPG",
+  "author": "Vikramdewangan22889",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Chicken Thukpa",
+  "file": "assets/img/menu/thukpa.webp",
+  "source": "Thukpa (27989841733).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thukpa_(27989841733).jpg",
+  "author": "Ashwin Kumar from Bangalore, India",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "dish": "Veg Thukpa",
+  "file": "assets/img/menu/veg-thukpa.webp",
+  "source": "Thukpa, Tibetan noodle in Osaka, Japan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thukpa,_Tibetan_noodle_in_Osaka,_Japan.jpg",
+  "author": "m-louis from Osaka",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "dish": "Thenthuk",
+  "file": "assets/img/menu/thenthuk.webp",
+  "source": "Thenthuk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thenthuk.jpg",
+  "author": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Veg Thali",
+  "file": "assets/img/menu/thali.webp",
+  "source": "Nepali dal-bhat-tarkari.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg",
+  "author": "Subhashish Panigrahi",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Non-Veg Thali",
+  "file": "assets/img/menu/thali-2.webp",
+  "source": "Nepali dal bhat thali, Kathmandu, Nepal (September 2026).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nepali_dal_bhat_thali,_Kathmandu,_Nepal_(September_2026).jpg",
+  "author": "Getlostforever",
+  "license": "CC BY 4.0"
+ },
+ {
+  "dish": "Veg Chowmein",
+  "file": "assets/img/menu/chowmein.webp",
+  "source": "Chowmein 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chowmein_1.jpg",
+  "author": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Chicken Chowmein",
+  "file": "assets/img/menu/chowmein-2.webp",
+  "source": "Fried Chowmein.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_Chowmein.jpg",
+  "author": "Gaurav Dhwaj Khadka",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Sha Phaley",
+  "file": "assets/img/menu/sha-phaley.webp",
+  "source": "Pork Sha Faley.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pork_Sha_Faley.jpg",
+  "author": "Sumit Surai",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Laphing",
+  "file": "assets/img/menu/laphing.webp",
+  "source": "Laphing.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Laphing.JPG",
+  "author": "SwingingUvula",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "dish": "Butter Tea",
+  "file": "assets/img/menu/butter-tea.webp",
+  "source": "Tibetan butter tea.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tibetan_butter_tea.jpg",
+  "author": "Yosomono",
+  "license": "CC BY 2.0"
+ },
+ {
+  "dish": "Tsampa & Butter Tea",
+  "file": "assets/img/menu/tsampa.webp",
+  "source": "Tsampa cakes and butter tea at Makye Ame Restaurant, Xining (20230925150025).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsampa_cakes_and_butter_tea_at_Makye_Ame_Restaurant,_Xining_(20230925150025).jpg",
+  "author": "N509FZ",
+  "license": "CC BY-SA 4.0"
+ }
+]

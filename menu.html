@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu | Tibet Corner Ooty</title>
+  <meta name="description" content="Tibet Corner Ooty digital menu — momos, thukpa, thenthuk, thali and more. Order on WhatsApp.">
+  <meta name="theme-color" content="#4e0b0f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    body.qr-page { background: var(--maroon); min-height: 100vh; }
+    .qm-head { position: relative; text-align: center; color: var(--gold); padding: 26px 16px 18px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(40,6,6,.35), rgba(78,11,15,1)), url("assets/img/hero.webp") 70% center / cover; }
+    .qm-head .logo { color: var(--white-soft); }
+    .qm-head .logo-name { font-size: 2rem; }
+    .qm-flags { display: flex; justify-content: center; gap: 4px; margin-bottom: 14px; }
+    .qm-flags span { width: 18px; height: 22px; clip-path: polygon(0 0,100% 0,100% 100%,50% 86%,0 100%); transform-origin: 50% 0; animation: flutter 2.4s ease-in-out infinite; }
+    .qm-flags span:nth-child(5n+1){background:#2f6fd1}.qm-flags span:nth-child(5n+2){background:#f4f1ea;animation-delay:-.4s}.qm-flags span:nth-child(5n+3){background:#d8352a;animation-delay:-.8s}.qm-flags span:nth-child(5n+4){background:#2f9e57;animation-delay:-1.2s}.qm-flags span:nth-child(5n){background:#f2c230;animation-delay:-1.6s}
+    .qm-table { display: inline-block; margin-top: 12px; background: var(--gold); color: var(--maroon); font-weight: 700; border-radius: 999px; padding: 4px 14px; font-size: .9rem; }
+    .qm-meta { margin-top: 10px; font-size: .9rem; color: rgba(255,240,220,.85); }
+    .qm-meta a { text-decoration: underline; }
+    .qm-body { padding-top: 14px; padding-bottom: 110px; }
+    .qr-page .menu-cats { position: sticky; top: 0; z-index: 10; background: var(--maroon); margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 10px var(--gutter); justify-content: flex-start; box-shadow: 0 6px 12px rgba(0,0,0,.2); }
+    .qm-foot { text-align: center; color: rgba(255,240,220,.7); font-size: .85rem; padding: 0 16px 24px; }
+    .qm-foot a { text-decoration: underline; }
+  </style>
+</head>
+<body class="qr-page">
+  <header class="qm-head">
+    <div class="qm-flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <a href="index.html" class="logo" aria-label="Tibet Corner Ooty — website">
+      <svg class="logo-mtn" viewBox="0 0 150 34" aria-hidden="true"><path d="M2 33 L38 12 L50 19 L72 2 L96 20 L108 13 L148 33 L120 25 L108 18 L98 25 L72 9 L52 25 L38 18 Z" fill="currentColor"/><path d="M66 7 L72 2 L78 7 L74 6 L72 8 L70 6Z" fill="#fff"/></svg>
+      <span class="logo-name">Tibet Corner</span>
+      <span class="logo-sub"><i></i>OOTY<i></i></span>
+    </a>
+    <div><span class="qm-table" id="tableTag" hidden></span></div>
+    <p class="qm-meta">Open daily <span id="hours">8:00 AM – 10:00 PM</span> · <a href="index.html">Full website</a></p>
+  </header>
+
+  <main class="container qm-body">
+    <div id="menuApp"></div>
+  </main>
+  <p class="qm-foot">Prices in ₹, inclusive of taxes. Please tell us about any allergies. · <a href="credits.html">Photo credits</a></p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="knot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 22 12 12 22 2 12Z"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12Z"/><path d="M7 7 17 17M17 7 7 17"/></g></symbol>
+  </svg>
+
+  <script src="assets/js/data-store.js"></script>
+  <script src="assets/js/menu-app.js"></script>
+  <script>
+    (function () {
+      const d = TCStore.load();
+      if (d.settings.hours) document.getElementById("hours").textContent = d.settings.hours;
+      const t = new URLSearchParams(location.search).get("table");
+      if (t) { const el = document.getElementById("tableTag"); el.textContent = "Table " + t; el.hidden = false; }
+      TCMenu.mount(document.getElementById("menuApp"));
+    })();
+  </script>
+</body>
+</html>
